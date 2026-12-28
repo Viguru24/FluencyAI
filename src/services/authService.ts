@@ -690,6 +690,24 @@ class AuthService {
   /**
    * Log Out and clear all session storage and cookies
    */
+  /** Delete account server-side (DELETE /api/auth/me; PocketBase record delete fallback), then clear local session. */
+  public async deleteAccount(): Promise<{ success: boolean; error?: string }> {
+    const token = this.getToken();
+    const baseUrl = getAuthProviderUrl();
+    try {
+      if (token) {
+        let res = await fetch(`${baseUrl}/api/auth/me`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok && this.currentSession?.user.id) {
+          res = await fetch(`${baseUrl}/api/collections/users/records/${this.currentSession.user.id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+        }
+        if (!res.ok) return { success: false, error: `Server returned ${res.status}. Email support to complete deletion.` };
+      }
+      this.saveSession(null);
+      try { localStorage.removeItem('fluency_user_progress'); } catch {}
+      return { success: true };
+    } catch (e: any) { return { success: false, error: e?.message || 'Deletion failed. Email support.' }; }
+  }
+
   public logout(): void {
     this.saveSession(null);
   }

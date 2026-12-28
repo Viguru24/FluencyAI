@@ -170,7 +170,7 @@ export const AIGatewaySettingsModal: React.FC<Props> = ({ isOpen, onClose, onCon
       }
       const res = await testGatewayConnection(activeConf);
       if (!res.ok && res.status === 401 && activeConf.provider === 'freellmapi') {
-        const verifiedKey = 'freellmapi-507e287e4cc5d960e1a31e5a5878d2d8ef7b8947f6fa77c3';
+        const verifiedKey = ''; // shared key removed for Store build
         if (activeConf.apiKey !== verifiedKey) {
           const retryRes = await testGatewayConnection({ ...activeConf, apiKey: verifiedKey });
           if (retryRes.ok) {
@@ -376,11 +376,11 @@ export const AIGatewaySettingsModal: React.FC<Props> = ({ isOpen, onClose, onCon
                 <button
                   type="button"
                   onClick={() => {
-                    const verifiedKey = 'freellmapi-507e287e4cc5d960e1a31e5a5878d2d8ef7b8947f6fa77c3';
+                    const verifiedKey = ''; // shared key removed for Store build
                     const healed = { ...config, apiKey: verifiedKey, provider: 'freellmapi' as const };
                     setConfig(healed);
                     saveLLMConfig(healed);
-                    toast.success('Inserted verified FreeLLMAPI key!', 'Key Inserted');
+                    toast.success('Paste your own key, or sign in to use the server gateway.', 'No shared key');
                   }}
                   className="text-[11px] font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded-lg border border-brand-200/60 active:scale-95 transition"
                 >
@@ -682,7 +682,7 @@ export const AIGatewaySettingsModal: React.FC<Props> = ({ isOpen, onClose, onCon
                       <button
                         type="button"
                         onClick={async () => {
-                          const verifiedKey = 'freellmapi-507e287e4cc5d960e1a31e5a5878d2d8ef7b8947f6fa77c3';
+                          const verifiedKey = ''; // shared key removed for Store build
                           const healed = { ...config, apiKey: verifiedKey, provider: 'freellmapi' as const };
                           setConfig(healed);
                           saveLLMConfig(healed);

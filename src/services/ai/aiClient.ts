@@ -147,8 +147,9 @@ export async function requestStructuredJSON<T = any>(params: {
   toastOnErrorTitle?: string;
 }): Promise<T | null> {
   const config = getLLMConfig();
-  const apiKey = config.apiKey;
-  if (!apiKey) return null;
+  const authToken = typeof window !== 'undefined' ? localStorage.getItem('fluency_auth_token') : null;
+  const apiKey = config.apiKey || authToken || '';
+  if (!apiKey && config.provider !== 'freellmapi') return null;
 
   const {
     systemInstruction,

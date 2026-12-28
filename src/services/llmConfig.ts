@@ -51,7 +51,10 @@ export function sanitizeApiKey(key: string): string {
     .trim();
 }
 
-export const DEFAULT_FREELLM_KEY = 'freellmapi-507e287e4cc5d960e1a31e5a5878d2d8ef7b8947f6fa77c3';
+// No shared/default AI key is shipped in the client (Microsoft Store blocker fix).
+// AI calls authenticate with the signed-in user's JWT against the server gateway;
+// a user may still paste their own key in Settings (bring-your-own-key).
+export const DEFAULT_FREELLM_KEY = '';
 
 export function getLLMConfig(): LLMConfig {
   let saved: Partial<LLMConfig> = {};
@@ -75,11 +78,7 @@ export function getLLMConfig(): LLMConfig {
   const legacyKey = typeof window !== 'undefined' ? localStorage.getItem('gemini_api_key') || '' : '';
   const vaultKey = vaultSync.apiKey || '';
 
-  const envKey =
-    (import.meta as any).env?.VITE_FREELLM_API_KEY ||
-    (import.meta as any).env?.VITE_GEMINI_API_KEY ||
-    (import.meta as any).env?.GEMINI_API_KEY ||
-    '';
+  const envKey = ''; // build-time shared keys intentionally not supported
 
   // Prioritize any explicitly saved user key (especially direct Google Gemini AIza keys)
   let candidateKey = '';
@@ -94,10 +93,10 @@ export function getLLMConfig(): LLMConfig {
   } else if (envKey && envKey.trim().length > 0) {
     candidateKey = envKey;
   } else {
-    candidateKey = DEFAULT_FREELLM_KEY;
+    candidateKey = '';
   }
 
-  const apiKey = sanitizeApiKey(candidateKey || DEFAULT_FREELLM_KEY);
+  const apiKey = sanitizeApiKey(candidateKey);
   const envBaseUrl = (import.meta as any).env?.VITE_FREELLM_BASE_URL;
   let baseUrl = (saved.baseUrl || envBaseUrl || DEFAULT_FREELLM_BASE_URL).trim().replace(/\/+$/, '');
 
