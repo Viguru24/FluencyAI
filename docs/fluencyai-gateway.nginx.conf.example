@@ -1,0 +1,36 @@
+# FluencyAI gateway — EXAMPLE for api.cosmowhisper.com (VPS, not deployed from repo)
+# Goal: client sends FluencyAI JWT, never a shared FreeLLMAPI key.
+# Prerequisites: auth service exposes GET /api/auth/me validating Bearer JWT (200/401);
+# FreeLLMAPI router on 127.0.0.1:31415; NEW rotated key in server env / secret file.
+# nginx cannot read env vars directly: generate the Authorization line from a
+# root-only include file at deploy time, e.g. /etc/nginx/secrets/fluencyai-freellmapi.conf
+# containing:  proxy_set_header Authorization "Bearer <NEW_KEY>";
+# Keep that file out of git, chmod 600.
+#
+# limit_req_zone $binary_remote_addr zone=fluencyai_ai:10m rate=30r/m;  # http{} context
+
+location = /tutor/v1/chat/completions {
+    limit_req zone=fluencyai_ai burst=10 nodelay;
+    auth_request /__fluencyai_auth;
+    auth_request_set $fluencyai_user $upstream_http_x_user_id;
+    proxy_set_header X-FluencyAI-User $fluencyai_user;
+    include /etc/nginx/secrets/fluencyai-freellmapi.conf;  # injects rotated key, strips client auth
+    proxy_set_header Content-Type application/json;
+    proxy_pass http://127.0.0.1:31415/v1/chat/completions;
+    proxy_read_timeout 120s;
+    client_max_body_size 64k;
+}
+location = /tutor/v1/models {
+    auth_request /__fluencyai_auth;
+    include /etc/nginx/secrets/fluencyai-freellmapi.conf;
+    proxy_pass http://127.0.0.1:31415/v1/models;
+}
+location = /__fluencyai_auth {
+    internal;
+    proxy_pass http://127.0.0.1:8080/api/auth/me;  # adjust to real auth service
+    proxy_pass_request_body off;
+    proxy_set_header Content-Length "";
+    proxy_set_header Authorization $http_authorization;
+}
+# Still required beyond nginx: per-user daily token/request caps + model/max_tokens
+# allowlist (small proxy service), DELETE /api/auth/me, key rotation, deploy + test.

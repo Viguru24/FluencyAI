@@ -1,17 +1,17 @@
 import type { RoleplayScenario, DailyLessonData, UserProgress } from '../types';
 
 export const initialUserProgress: UserProgress = {
-  name: 'Alex',
-  streakDays: 5,
-  streakActiveToday: true,
+  name: 'Learner',
+  streakDays: 0,
+  streakActiveToday: false,
   dailyGoalMinutes: 15,
-  completedMinutes: 10,
+  completedMinutes: 0,
   dailyGoalXP: 100,
-  completedXP: 65,
+  completedXP: 0,
   level: 'B1',
   nativeLanguage: 'Spanish',
   audioSpeed: 0.85,
-  completedScenarioIds: ['scenario-coffee'],
+  completedScenarioIds: [],
   hasCompletedDailyLessonToday: false,
 };
 

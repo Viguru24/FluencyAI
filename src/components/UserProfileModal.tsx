@@ -400,6 +400,12 @@ export const UserProfileModal: React.FC<Props> = ({
     }
   };
 
+  const handleDeleteAccount = async () => {
+    if (!window.confirm('Delete your FluencyAI account and progress permanently?')) return;
+    const res = await authService.deleteAccount();
+    if (res.success) toast.success('Account deleted', 'Deleted'); else toast.error(res.error || 'Deletion failed');
+  };
+
   const handleLogout = () => {
     playChime('tap');
     authService.logout();
@@ -879,6 +885,9 @@ export const UserProfileModal: React.FC<Props> = ({
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Log Out</span>
+                </button>
+                <button onClick={handleDeleteAccount} className="py-2.5 px-3.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold active:scale-95 transition" title="Delete account">
+                  <span>Delete account</span>
                 </button>
               </div>
             </div>

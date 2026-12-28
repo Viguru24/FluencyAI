@@ -75,7 +75,7 @@ export function App() {
   const [isRoadmapOpen, setIsRoadmapOpen] = useState(false);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(!isOnboardingCompleted);
   const [isPricingOpen, setIsPricingOpen] = useState(false);
-  const [isInvestorOpen, setIsInvestorOpen] = useState<boolean>(() => {
+  const [isInvestorOpen, setIsInvestorOpen] = useState<boolean>(() => { if (typeof window !== 'undefined' && !new URLSearchParams(window.location.search).has('investor')) return false;
     if (typeof window === 'undefined') return false;
     const urlParams = new URLSearchParams(window.location.search);
     const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -390,7 +390,7 @@ export function App() {
       />
 
       {/* Main App Container */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-4 pb-16 space-y-5">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-6 py-4 pb-16 space-y-5">
         {/* Quick Testing Controls Bar (Dev Mode Only) */}
         {devMode && (
           <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
