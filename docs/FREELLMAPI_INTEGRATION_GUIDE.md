@@ -2,7 +2,7 @@
 
 > **Status:** Fully Resolved & Operational  
 > **Gateway Base URL:** `http://127.0.0.1:31415/v1`  
-> **Unified Key:** `freellmapi-507e287e4cc5d960e1a31e5a5878d2d8ef7b8947f6fa77c3`  
+> **Unified Key:** `<ROTATED-KEY-IN-SERVER-ENV-ONLY>`  
 > **Target Model:** `auto` (intelligently routes to Gemini 2.5 Flash / Gemma)
 
 ---
