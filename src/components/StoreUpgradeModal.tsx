@@ -35,7 +35,7 @@ interface StoreUpgradeModalProps {
 const COMPARISON_ROWS: Array<{ feature: string; free: string; pro: string }> = [
   { feature: 'Offline guest roleplays & phrasebook', free: 'Included', pro: 'Included' },
   { feature: 'Daily live AI speaking turns', free: '30 / day', pro: 'Unlimited*' },
-  { feature: 'AI coaching models', free: 'Gemini Flash-Lite', pro: 'Priority Flash + Flash-Lite' },
+  { feature: 'AI coaching models', free: 'Gemini Flash-Lite', pro: 'Gemini 3 Flash Preview + Flash-Lite' },
   { feature: 'Max reply depth', free: '512 tokens', pro: '1,024 tokens' },
   { feature: 'Cross-device account sync', free: 'Included', pro: 'Included' },
 ];

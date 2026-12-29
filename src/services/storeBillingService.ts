@@ -93,7 +93,7 @@ export const STORE_PLAN_CATALOG: Record<StoreSku, StoreProductDetail> = {
   [STORE_SKUS.MONTHLY]: {
     itemId: STORE_SKUS.MONTHLY,
     title: 'FluencyAI Pro — Monthly',
-    description: 'Unlimited* daily AI speaking turns, priority Gemini Flash models, extended 1024-token coaching replies.',
+    description: 'Unlimited* daily AI speaking turns, Gemini 3 Flash Preview + Flash-Lite models, extended 1,024-token coaching replies.',
     cycleLabel: 'per month',
     priceCurrency: 'GBP',
     priceValue: '6.99',
@@ -103,7 +103,7 @@ export const STORE_PLAN_CATALOG: Record<StoreSku, StoreProductDetail> = {
   [STORE_SKUS.ANNUAL]: {
     itemId: STORE_SKUS.ANNUAL,
     title: 'FluencyAI Pro — Annual',
-    description: 'Best value: unlimited* daily AI speaking turns, priority Gemini Flash models, extended 1024-token coaching replies.',
+    description: 'Best value: unlimited* daily AI speaking turns, Gemini 3 Flash Preview + Flash-Lite models, extended 1,024-token coaching replies.',
     cycleLabel: 'per year',
     savingsBadge: 'Save ~40%',
     priceCurrency: 'GBP',

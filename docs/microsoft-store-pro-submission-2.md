@@ -29,7 +29,7 @@ Create two **Subscription** add-ons under *FluencyAI → Add-ons → New add-on 
 | **UK Base Price** | **£6.99 / month** | **£49.99 / year** (~40% savings) |
 | **US Base Price** | **$7.99 / month** | **$59.99 / year** (~37% savings) |
 | **Title** | FluencyAI Pro — Monthly | FluencyAI Pro — Annual |
-| **Description** | Unlimited* daily AI speaking turns, priority Gemini Flash models, and longer coaching replies. Auto-renews monthly unless canceled in Microsoft account settings. | Best value: unlimited* daily AI speaking turns, priority Gemini Flash models, and longer coaching replies. Auto-renews annually unless canceled in Microsoft account settings. |
+| **Description** | Unlimited* daily AI speaking turns, Gemini 3 Flash Preview + Flash-Lite models, and extended 1,024-token coaching replies. Auto-renews monthly unless canceled in Microsoft account settings. | Best value: unlimited* daily AI speaking turns, Gemini 3 Flash Preview + Flash-Lite models, and extended 1,024-token coaching replies. Auto-renews annually unless canceled in Microsoft account settings. |
 
 *(Partner Center auto-generates localized prices for all other markets; live prices are pulled automatically by `digitalGoodsService.getDetails()` inside the MSIX app.)*
 
@@ -46,9 +46,11 @@ Enforced on `fluencyai-gateway.service` (`127.0.0.1:31416`) reading authoritativ
 | AI turns / day (UTC) | — | 30 | 1,000 (fair-use) |
 | AI tokens / day (UTC) | — | 30,000 | 1,000,000 (fair-use) |
 | Max tokens per reply | — | 512 | 1,024 |
-| Allowed models | — | `gemini-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.1-flash-lite` | All Free + `gemini-3.5-flash`, `gemini-flash-latest` |
+| Allowed models | — | `gemini-flash-lite`, `gemini-flash-lite-latest` | All Free + `gemini-3-flash-preview` |
 
 Global safety cap on gateway: `3,000` requests/day, `3,000,000` tokens/day.
+
+> **Upstream model verification (2026-12-29 on `ra` FreeLLMAPI `127.0.0.1:3001`):** Only `gemini-flash-lite` (459ms–1.3s), `gemini-flash-lite-latest` (301–352ms), and `gemini-3-flash-preview` (635ms–2.5s) consistently returned clean HTTP 200 responses. `gemini-3.5-flash`, `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite` returned HTTP 503 ("No candidate model has a configured, usable provider key"); `gemini-flash-latest`, `gemini-flash`, `gemini-4-hydrogen`, and `gemini-3.8-flash` timed out (>20–35s) or were unstable. `auto` / `gpt-oss-*` returned reasoning traces inside `content` and are excluded from tutor responses.
 
 ---
 
