@@ -1768,8 +1768,8 @@ export const UserProfileModal: React.FC<Props> = ({
             </div>
           )}
 
-          {/* Privacy Policy Footer Link */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-center text-[11px] text-slate-400 dark:text-slate-500">
+          {/* Privacy Policy & Support Footer Links */}
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-400 dark:text-slate-500">
             <a
               href="./privacy.html"
               target="_blank"
@@ -1777,6 +1777,22 @@ export const UserProfileModal: React.FC<Props> = ({
               className="hover:text-brand-600 dark:hover:text-brand-400 underline transition"
             >
               Privacy Policy
+            </a>
+            <span>•</span>
+            <a
+              href="https://cosmowhisper.com/support"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand-600 dark:hover:text-brand-400 underline transition"
+            >
+              Support
+            </a>
+            <span>•</span>
+            <a
+              href="mailto:louisdesouza@gmail.com?subject=FluencyAI%20Support%20%2F%20AI%20Report"
+              className="hover:text-brand-600 dark:hover:text-brand-400 underline transition"
+            >
+              louisdesouza@gmail.com
             </a>
           </div>
         </div>

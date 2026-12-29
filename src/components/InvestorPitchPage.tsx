@@ -812,7 +812,7 @@ export const InvestorPitchPage: React.FC<InvestorPitchPageProps> = ({
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-400/40 text-xs font-black transition active:scale-95"
                 >
                   <Crown className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Inspect Live Pricing Plans &amp; Stripe Checkout</span>
+                  <span>View FluencyAI Pro Plans (Microsoft Store)</span>
                 </button>
               </div>
             )}

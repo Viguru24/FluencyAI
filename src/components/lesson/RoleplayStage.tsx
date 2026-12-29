@@ -1139,6 +1139,9 @@ export const RoleplayStage: React.FC<Props> = ({
         className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pt-3 pb-4 space-y-2.5 scrollbar-none no-scrollbar"
       >
         <div className="max-w-3xl mx-auto space-y-2.5">
+          <p className="text-center text-[10px] text-slate-400 dark:text-slate-500 px-2">
+            AI-generated tutor replies may occasionally be inaccurate. Tap <strong>Report</strong> on any response to flag issues.
+          </p>
           {turns.map((t) => {
             const hidden = t.speaker === 'ai' && !t.revealed && !revealAll;
             return (
@@ -1218,12 +1221,34 @@ export const RoleplayStage: React.FC<Props> = ({
                     </>
                   )}
                   {t.speaker === 'ai' && (
-                    <button
-                      onClick={() => speakAi(t.text)}
-                      className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-brand-600 dark:text-brand-400"
-                    >
-                      <Volume2 className="w-3 h-3" /> Replay
-                    </button>
+                    <div className="mt-1.5 flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => speakAi(t.text)}
+                        className="flex items-center gap-1 text-[11px] font-semibold text-brand-600 dark:text-brand-400"
+                        aria-label="Replay AI tutor reply"
+                      >
+                        <Volume2 className="w-3 h-3" /> Replay
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playChime('tap');
+                          const subject = encodeURIComponent('FluencyAI — Report AI Response');
+                          const snippet = t.text.slice(0, 400);
+                          const body = encodeURIComponent(
+                            `Persona: ${plan.persona.name}\nScenario: ${plan.title}\n\nFlagged AI response:\n"${snippet}"\n\nReason (inaccurate / offensive / harmful / other):\n`
+                          );
+                          window.open(`mailto:louisdesouza@gmail.com?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
+                          toast.info('Report email draft opened for louisdesouza@gmail.com', 'Thank you');
+                        }}
+                        className="flex items-center gap-1 text-[10px] font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition"
+                        aria-label="Report AI response"
+                        title="Report inaccurate or inappropriate AI response"
+                      >
+                        <Flag className="w-3 h-3" /> Report
+                      </button>
+                    </div>
                   )}
                 </div>
               </div>

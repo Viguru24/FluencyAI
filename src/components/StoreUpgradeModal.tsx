@@ -305,6 +305,15 @@ export const StoreUpgradeModal: React.FC<StoreUpgradeModalProps> = ({
               >
                 Privacy Policy
               </a>
+              <span className="text-slate-300 dark:text-slate-700">•</span>
+              <a
+                href="https://cosmowhisper.com/support"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-600 dark:text-slate-300 hover:text-brand-600 underline"
+              >
+                Support
+              </a>
             </div>
           </div>
 

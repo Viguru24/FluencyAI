@@ -82,3 +82,49 @@ Until those 3 env vars are set, `POST /api/auth/fluency/entitlement/sync` **fail
 5. Package a new MSIX via PWABuilder with an **incremented version** (e.g. `1.1.0.0`).
 6. Update Partner Center listing: declare *"Offers in-app purchases"*, note subscription prices and renewal terms, provide a reviewer account, and test checkout + Restore Purchases inside a Store sandbox/flight build.
 7. Confirm `privacy.html` remains live at `https://api.cosmowhisper.com/tutor/privacy.html`.
+
+---
+
+## Microsoft Store Policy 11.16 — Live Generative AI Declaration
+
+FluencyAI uses live generative AI (via `https://api.cosmowhisper.com/tutor/v1`, backed by server-side gateway rate limits and Google Gemini Flash models) for conversational English tutoring and feedback scoring.
+
+- **Partner Center Declaration:** Declare **"Uses live generative AI"** / generative AI content in the store listing properties and description.
+- **In-App Disclosure:** Subtle inline notice above AI conversation transcripts (`RoleplayStage` & `JamesTestAreaModal`): *"AI-generated tutor replies may occasionally be inaccurate. Tap Report on any response to flag issues."*
+- **In-App Reporting Mechanism:** Every AI reply exposes an unobtrusive **Report** button (`Flag` icon, `aria-label="Report AI response"`) that opens a pre-filled report email to `louisdesouza@gmail.com` containing the persona, scenario, and flagged response snippet.
+- **Content Safety:** Prompted strictly as a professional English tutor (no romantic/sexual AI companion behavior); user-supplied API keys optional; server-side gateway blocks abusive volumes via per-IP, per-user, and global daily quotas.
+- **Prompt Handling SLA:** Publisher monitors `louisdesouza@gmail.com` and reviews reported AI outputs promptly.
+
+---
+
+## Privacy, Support & IARC Age Rating Guidance
+
+- **Privacy Policy URL (live HTTP 200, literal email):** `https://api.cosmowhisper.com/tutor/privacy.html`
+- **Support URL (live HTTP 200, literal email):** `https://cosmowhisper.com/support`
+- **Direct Support / Report Email:** `louisdesouza@gmail.com`
+- **Account Deletion (in-app):** `Profile → Delete account` (`DELETE /api/auth/me` removes `users`, `fluency_entitlements`, `usage_logs`, and `auth_codes` rows plus local storage).
+- **IARC Age Rating Questionnaire:**
+  - Category: **Education** / Reference & Utility (adult English learners).
+  - Violence / Sexual Content / Gambling / Profanity / Substances: **None**.
+  - Romantic / Sexual AI Companion: **No** (strictly language coaching).
+  - User Interaction / Unfiltered Web / Live Generative AI: Answer **Yes** to AI-generated text interaction where asked; note that AI replies are constrained to educational English tutoring with an in-app **Report** button.
+  - Expected rating: **Everyone / PEGI 3–7 / Teen** depending on regional live-AI interaction rules.
+
+---
+
+## Certification / Reviewer Notes (Copy-Paste for Partner Center)
+
+### Submission 1 (Free — `VITE_ENABLE_STORE_BILLING` unset)
+> **FluencyAI** is an AI-powered English speaking tutor. All in-app purchases and subscription UI are disabled in this Free release.
+> - **Offline / Guest Mode:** Reviewers can immediately explore roleplay scenarios, phrasebooks, and onboarding without signing in or entering an API key.
+> - **Live AI Tutoring:** Sign in (or create a free account via Profile) to access live AI speaking turns through our authenticated server gateway (30 free AI turns/day, `gemini-flash-lite` / `gemini-flash-lite-latest`). No credit card or API key is required.
+> - **Microphone Fallback:** If a microphone is unavailable on the test machine, tap the keyboard icon in the roleplay bottom bar to type replies instead of speaking.
+> - **AI Disclosure & Reporting (Policy 11.16):** AI-generated tutor replies are clearly labeled above the transcript, and every AI reply includes a **Report** button to flag inaccurate or inappropriate output directly to `louisdesouza@gmail.com`.
+> - **Account Deletion & Privacy:** Users can permanently delete their account and data via **Profile → Delete account**. Privacy Policy: `https://api.cosmowhisper.com/tutor/privacy.html`. Support: `https://cosmowhisper.com/support` (`louisdesouza@gmail.com`).
+
+### Submission 2 (Pro — `VITE_ENABLE_STORE_BILLING=true`)
+> Includes everything in Submission 1 plus optional **FluencyAI Pro** subscriptions billed exclusively through the Microsoft Store Digital Goods API (`https://store.microsoft.com/billing`):
+> - `fluencyai_pro_monthly` — £6.99/month UK ($7.99/month US), auto-renewing monthly.
+> - `fluencyai_pro_annual` — £49.99/year UK ($59.99/year US), auto-renewing annually.
+> - **No external checkout:** Zero Stripe/card forms appear in the app. All prices come dynamically from Microsoft Partner Center inside the MSIX package.
+> - **Verification & Restore:** Entitlements are verified server-side via Microsoft Store Collections API (`b2bLicensePreview`). Use **Profile → Restore** or the **Restore Purchases** button inside the upgrade dialog to restore active subscriptions across Windows devices. Manage/cancel via `ms-windows-store://account/subscriptions`.

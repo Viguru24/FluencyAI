@@ -14,7 +14,9 @@ import {
   Check,
   Bot,
   ArrowLeft,
+  Flag,
 } from 'lucide-react';
+import { toast } from '../services/toast';
 import { speakEnglish, stopSpeaking, playChime } from '../services/speech';
 import type { RecordedAudioClip } from '../services/audioRecorder';
 import {
@@ -747,6 +749,9 @@ export const JamesTestAreaModal: React.FC<Props> = ({
             ref={scrollRef}
             className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 bg-gradient-to-b from-slate-50/50 to-white dark:from-slate-900 dark:to-slate-950"
           >
+            <p className="text-center text-[10px] text-slate-400 dark:text-slate-500 px-2">
+              AI-generated tutor replies may occasionally be inaccurate. Tap <strong>Report</strong> on any response to flag issues.
+            </p>
             {turns.map((turn) => {
               const isAi = turn.speaker === 'ai';
               return (
@@ -824,15 +829,38 @@ export const JamesTestAreaModal: React.FC<Props> = ({
                             <span>Listen again</span>
                           </button>
 
-                          <button
-                            onClick={() => {
-                              navigator.clipboard.writeText(turn.text);
-                              playChime('tap');
-                            }}
-                            className="text-[10px] text-slate-400 hover:text-slate-600 transition"
-                          >
-                            Copy
-                          </button>
+                          <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(turn.text);
+                                playChime('tap');
+                              }}
+                              className="text-[10px] text-slate-400 hover:text-slate-600 transition"
+                              aria-label="Copy AI response"
+                            >
+                              Copy
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                playChime('tap');
+                                const subject = encodeURIComponent('FluencyAI — Report AI Response');
+                                const snippet = turn.text.slice(0, 400);
+                                const body = encodeURIComponent(
+                                  `Coach: ${coach.name}\n\nFlagged AI response:\n"${snippet}"\n\nReason (inaccurate / offensive / harmful / other):\n`
+                                );
+                                window.open(`mailto:louisdesouza@gmail.com?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
+                                toast.info('Report email draft opened for louisdesouza@gmail.com', 'Thank you');
+                              }}
+                              className="flex items-center gap-1 text-[10px] text-slate-400 hover:text-rose-500 transition"
+                              aria-label="Report AI response"
+                              title="Report inaccurate or inappropriate AI response"
+                            >
+                              <Flag className="w-3 h-3" />
+                              <span>Report</span>
+                            </button>
+                          </div>
                         </div>
                       )}
 
