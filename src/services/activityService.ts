@@ -17,32 +17,7 @@ export function getDailyActivity(): Record<string, DailyActivityRecord> {
     /* fallback to seed */
   }
 
-  // Seed with realistic recent activity for visual vibrancy
-  const seed: Record<string, DailyActivityRecord> = {};
-  const today = new Date();
-  for (let i = 45; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const dateStr = formatDate(d);
-
-    // 70% active days
-    if ((i * 7 + 3) % 10 < 7) {
-      const mins = 5 + (i % 4) * 5;
-      seed[dateStr] = {
-        date: dateStr,
-        minutes: mins,
-        xp: mins * 8 + 15,
-        sessionsCount: Math.ceil(mins / 5),
-      };
-    }
-  }
-
-  try {
-    localStorage.setItem(ACTIVITY_STORAGE_KEY, JSON.stringify(seed));
-  } catch {
-    /* ignore */
-  }
-  return seed;
+  return {};
 }
 
 export function recordActivity(minutes: number, xp: number): void {
@@ -108,5 +83,5 @@ export function getActivityStats(): {
     }
   }
 
-  return { totalDays, totalMinutes, totalXP, currentStreak: Math.max(1, streak) };
+  return { totalDays, totalMinutes, totalXP, currentStreak: streak };
 }

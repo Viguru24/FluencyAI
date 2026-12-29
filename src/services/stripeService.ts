@@ -27,21 +27,12 @@ const DEFAULT_STRIPE_PK =
   (import.meta as any).env?.VITE_STRIPE_PUBLISHABLE_KEY ||
   'pk_test_51N_fluencyai_demo_stripe_checkout';
 
-// Initial realistic mock card so user can immediately experience the UX
-const INITIAL_PAYMENT_METHODS: StripePaymentMethod[] = [
-  {
-    id: 'pm_card_visa_demo4242',
-    brand: 'visa',
-    last4: '4242',
-    expMonth: 8,
-    expYear: 2029,
-    isDefault: true,
-    cardholderName: 'Alex Morgan',
-    country: 'GB',
-    funding: 'credit',
-    createdAt: new Date().toISOString(),
-  },
-];
+// Simulated local Stripe billing disabled for Microsoft Store compliance
+// until real server-backed Checkout or Microsoft Store IAP is implemented.
+export const ENABLE_IN_APP_BILLING = false;
+
+// Empty initial card list (no fake demo cards)
+const INITIAL_PAYMENT_METHODS: StripePaymentMethod[] = [];
 
 const INITIAL_SUBSCRIPTION: SubscriptionDetails = {
   planTier: 'free',
@@ -156,8 +147,6 @@ class StripeService {
     } catch (e) {
       console.warn('[stripeService] Failed to load payment methods', e);
     }
-    // Return default initial mock card if none exist yet
-    this.savePaymentMethods(INITIAL_PAYMENT_METHODS);
     return INITIAL_PAYMENT_METHODS;
   }
 

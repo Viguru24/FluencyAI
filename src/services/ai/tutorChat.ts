@@ -34,9 +34,9 @@ export async function generateJamesReply(
   const pTone = persona?.tone || 'Warm, professional British manager';
 
   if (!apiKey) {
-    toast.warning(
-      `No API Key found. ${pName} is using offline scripted replies. Open Profile & Settings to connect FreeLLMAPI or Gemini.`,
-      'AI Brain in Mock Mode'
+    toast.info(
+      `Practising in guest mode with offline replies. Sign in via Profile for live AI coaching.`,
+      'Guest Mode'
     );
     const fallbackIdx = Math.min(userTurnCount, fallbackReplies.length - 1);
     const chosenFallback =
@@ -59,8 +59,8 @@ export async function generateJamesReply(
   const gamification = gamificationContext || getGamificationState();
   const currentTierKey = (gamification.currentTier || 'bronze') as GamificationTier;
   const tierDef = TIERS_CONFIG[currentTierKey] || TIERS_CONFIG.bronze;
-  const streak = gamification.streakDays || 5;
-  const pronAvg = gamification.pronunciationAvg || 88;
+  const streak = gamification.streakDays ?? 0;
+  const pronAvg = gamification.pronunciationAvg ?? 0;
   const perks = gamification.unlockedPerks?.length ? gamification.unlockedPerks.join(', ') : 'Standard Practice';
 
   const gamificationPrompt = `LEARNER REWARD & FLUENCY PROGRESS PROFILE:

@@ -36,6 +36,7 @@ import {
   type AuthProviderType,
 } from '../services/authService';
 import {
+  ENABLE_IN_APP_BILLING,
   stripeService,
   detectCardBrand,
   formatCardNumberInput,
@@ -581,7 +582,7 @@ export const UserProfileModal: React.FC<Props> = ({
                 )}
               </div>
               <p className="text-xs text-slate-300 truncate">
-                {currentUser?.email || 'Account Preferences, Progress & Billing'}
+                {currentUser?.email || 'Account Preferences & Cloud Sync'}
               </p>
             </div>
           </div>
@@ -595,7 +596,7 @@ export const UserProfileModal: React.FC<Props> = ({
         </div>
 
         {/* Top Sub-Navigation Tabs */}
-        <div className="grid grid-cols-3 p-1.5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-xs font-bold shrink-0">
+        <div className={`grid ${ENABLE_IN_APP_BILLING ? 'grid-cols-3' : 'grid-cols-2'} p-1.5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-xs font-bold shrink-0`}>
           <button
             type="button"
             onClick={() => {
@@ -612,6 +613,7 @@ export const UserProfileModal: React.FC<Props> = ({
             <span className="truncate">Profile &amp; Sync</span>
           </button>
 
+          {ENABLE_IN_APP_BILLING && (
           <button
             type="button"
             onClick={() => {
@@ -634,6 +636,7 @@ export const UserProfileModal: React.FC<Props> = ({
               </span>
             ) : null}
           </button>
+          )}
 
           <button
             type="button"
@@ -800,6 +803,7 @@ export const UserProfileModal: React.FC<Props> = ({
               </div>
 
               {/* Membership Plan & Stripe Wallet Quick Access Card */}
+              {ENABLE_IN_APP_BILLING && (
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-brand-50 to-indigo-50 dark:from-slate-800 dark:to-indigo-950/40 border border-brand-200/80 dark:border-brand-900/60 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-black shadow-2xs">
@@ -839,6 +843,7 @@ export const UserProfileModal: React.FC<Props> = ({
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
+              )}
 
               {/* Retake Placement Check Action Button */}
               {onOpenPlacement && (
@@ -1672,6 +1677,18 @@ export const UserProfileModal: React.FC<Props> = ({
               )}
             </div>
           )}
+
+          {/* Privacy Policy Footer Link */}
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-center text-[11px] text-slate-400 dark:text-slate-500">
+            <a
+              href="./privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand-600 dark:hover:text-brand-400 underline transition"
+            >
+              Privacy Policy
+            </a>
+          </div>
         </div>
 
         {/* Selected Receipt Overlay Modal */}

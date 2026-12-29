@@ -36,6 +36,7 @@ import {
   flushKeyVaultBeforeUpdate,
 } from './services/persistentKeyVault';
 import { getLLMConfig } from './services/llmConfig';
+import { ENABLE_IN_APP_BILLING } from './services/stripeService';
 import { RefreshCw, Sparkles, BookmarkCheck, RotateCcw, X, EyeOff, Eye, ArrowRight } from 'lucide-react';
 import { ToastContainer } from './components/ToastContainer';
 import { toast } from './services/toast';
@@ -378,10 +379,10 @@ export function App() {
           setIsRoadmapOpen(true);
           navigationHistory.pushView('roadmap');
         }}
-        onOpenPricing={() => {
+        onOpenPricing={ENABLE_IN_APP_BILLING ? () => {
           setIsPricingOpen(true);
           navigationHistory.pushView('pricing');
-        }}
+        } : undefined}
         onOpenInvestor={() => {
           setIsInvestorOpen(true);
           navigationHistory.pushView('investor');
@@ -685,7 +686,7 @@ export function App() {
         />
 
         {/* Stripe Pricing & Sales Page Modal */}
-        {isPricingOpen && (
+        {ENABLE_IN_APP_BILLING && isPricingOpen && (
           <PricingModal
             isOpen={isPricingOpen}
             onClose={closeAllToHome}
@@ -717,11 +718,11 @@ export function App() {
                 setIsRapidWarmupOpen(true);
                 navigationHistory.pushView('warmup');
               }}
-              onOpenPricing={() => {
+              onOpenPricing={ENABLE_IN_APP_BILLING ? () => {
                 setIsInvestorOpen(false);
                 setIsPricingOpen(true);
                 navigationHistory.pushView('pricing');
-              }}
+              } : undefined}
             />
           </div>
         )}

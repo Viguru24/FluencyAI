@@ -345,21 +345,19 @@ export function evaluateTier(
 }
 
 /**
- * Initial state matching default dashboard context:
- * 65 XP today, 10 of 15 mins, 5-day streak, 88% pronunciation average.
- * Initial totalXP is set to 1,250 so the user starts at Silver Conversationalist (1,000 XP threshold met with 5-day streak and 88% pron avg).
+ * Clean zeroed initial state for new learners (no seeded/demo stats).
  */
 export const initialGamificationState: GamificationState = {
-  totalXP: 1250,
-  dailyXP: 65,
+  totalXP: 0,
+  dailyXP: 0,
   dailyXPTarget: 100,
-  currentTier: 'silver',
-  streakDays: 5,
-  streakFreezes: 1,
-  speakingMinutesToday: 10,
+  currentTier: 'bronze',
+  streakDays: 0,
+  streakFreezes: 0,
+  speakingMinutesToday: 0,
   speakingMinutesTarget: 15,
-  pronunciationAvg: 88,
-  unlockedPerks: getAllPerksUpToTier('silver'),
+  pronunciationAvg: 0,
+  unlockedPerks: getAllPerksUpToTier('bronze'),
   dailyChestClaimed: false,
   lastActiveDate: getTodayString(),
 };

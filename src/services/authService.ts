@@ -703,7 +703,13 @@ class AuthService {
         if (!res.ok) return { success: false, error: `Server returned ${res.status}. Email support to complete deletion.` };
       }
       this.saveSession(null);
-      try { localStorage.removeItem('fluency_user_progress'); } catch {}
+      try {
+        localStorage.removeItem('fluency_user_progress');
+        localStorage.removeItem('fluencyai_user_progress_v1');
+        localStorage.removeItem('fluency_gamification_v1');
+        localStorage.removeItem('fluency_daily_activity_v1');
+        localStorage.removeItem('fluency_srs_flashcards_v1');
+      } catch {}
       return { success: true };
     } catch (e: any) { return { success: false, error: e?.message || 'Deletion failed. Email support.' }; }
   }

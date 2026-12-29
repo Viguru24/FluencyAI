@@ -576,6 +576,7 @@ export const RoleplayStage: React.FC<Props> = ({
       isRecordingRef.current = false;
       setIsRecording(false);
       setIsHolding(false);
+      setShowTextInput(true);
       onMicDenied();
       return;
     }

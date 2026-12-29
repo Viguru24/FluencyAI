@@ -239,7 +239,7 @@ export function getSubjectTheme(categoryOrLabel?: string | null): SubjectTheme {
     text.includes('nurse') ||
     text.includes('nhs') ||
     text.includes('clinic') ||
-    text.includes('hospital')
+    /\bhospitals?\b/.test(text)
   ) {
     return SUBJECT_THEMES.healthcare;
   }
@@ -272,6 +272,7 @@ export function getSubjectTheme(categoryOrLabel?: string | null): SubjectTheme {
   // Daily Life
   if (
     text.includes('daily') ||
+    text.includes('hospitality') ||
     text.includes('coffee') ||
     text.includes('barista') ||
     text.includes('cafe') ||

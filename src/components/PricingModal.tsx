@@ -75,10 +75,10 @@ const FAQS = [
   },
   {
     q: 'What is included in the Lifetime Mastery tier?',
-    a: 'Lifetime Mastery gives you permanent, unlimited access to all English Tutor Pro features forever, plus priority AI gateway tokens and all upcoming future coaches.',
+    a: 'Lifetime Mastery gives you permanent, unlimited access to all FluencyAI Pro features forever, plus priority AI gateway tokens and all upcoming future coaches.',
   },
   {
-    q: 'Does English Tutor work offline?',
+    q: 'Does FluencyAI work offline?',
     a: 'Yes! Pro users have full offline access to cached roleplay scenarios, pronunciation drills, and saved phrasebook review decks.',
   },
 ];
@@ -169,7 +169,7 @@ export const PricingModal: React.FC<PricingModalProps> = ({ isOpen, onClose, onS
 
       playChime('success');
       toast.success(
-        `Welcome to English Tutor ${selectedPlan === 'pro' ? 'Pro' : 'Lifetime'}! Your subscription is active.`,
+        `Welcome to FluencyAI ${selectedPlan === 'pro' ? 'Pro' : 'Lifetime'}! Your subscription is active.`,
         'Payment Succeeded'
       );
 
@@ -198,7 +198,7 @@ export const PricingModal: React.FC<PricingModalProps> = ({ isOpen, onClose, onS
             </div>
             <div>
               <span className="font-extrabold text-sm text-slate-900 dark:text-white">
-                English Tutor Membership Plans
+                FluencyAI Membership Plans
               </span>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Accelerate your English speaking with real-time AI speech feedback
@@ -600,7 +600,7 @@ export const PricingModal: React.FC<PricingModalProps> = ({ isOpen, onClose, onS
                       Stripe Checkout
                     </span>
                     <p className="text-[10px] text-slate-500">
-                      English Tutor {selectedPlan === 'pro' ? 'Pro' : 'Lifetime'} Membership
+                      FluencyAI {selectedPlan === 'pro' ? 'Pro' : 'Lifetime'} Membership
                     </p>
                   </div>
                 </div>

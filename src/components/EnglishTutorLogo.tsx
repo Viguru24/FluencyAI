@@ -41,7 +41,7 @@ const sizeConfig = {
 };
 
 /**
- * 100% Vector, scalable English Tutor emblem (eliminates all raster legacy artifacts).
+ * 100% Vector, scalable FluencyAI emblem (eliminates all raster legacy artifacts).
  */
 export const EnglishTutorEmblem: React.FC<{ className?: string }> = ({ className = 'w-full h-full' }) => (
   <svg
@@ -49,7 +49,7 @@ export const EnglishTutorEmblem: React.FC<{ className?: string }> = ({ className
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
-    aria-label="English Tutor Emblem"
+    aria-label="FluencyAI Emblem"
   >
     <defs>
       <linearGradient id="et-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -72,7 +72,7 @@ export const EnglishTutorEmblem: React.FC<{ className?: string }> = ({ className
     {/* Inner subtle rim highlight */}
     <rect x="7" y="7" width="86" height="86" rx="23" stroke="white" strokeOpacity="0.25" strokeWidth="2" fill="none" />
 
-    {/* Stylized English Tutor Iconography: Open Academic Book & Speech Wave Wings */}
+    {/* Stylized FluencyAI Iconography: Open Academic Book & Speech Wave Wings */}
     <g transform="translate(18, 20)">
       {/* Left Page / Wing */}
       <path
@@ -142,22 +142,17 @@ export const EnglishTutorLogo: React.FC<EnglishTutorLogoProps> = ({
         </div>
       </div>
 
-      {/* Typography: ENGLISH TUTOR AI */}
+      {/* Typography: FLUENCY AI */}
       {showText && (
         <div className="flex flex-col justify-center shrink-0">
-          <div className="flex items-center gap-1 sm:gap-1.5 leading-none shrink-0">
+          <div className="flex items-center gap-0.5 leading-none shrink-0">
             <span
               className={`font-black tracking-tight ${cfg.textSize} text-slate-900 dark:text-white transition-colors shrink-0`}
             >
-              ENGLISH
+              FLUENCY
             </span>
             <span
               className={`font-black tracking-tight ${cfg.textSize} bg-gradient-to-r from-brand-500 via-sky-500 to-indigo-500 bg-clip-text text-transparent shrink-0`}
-            >
-              TUTOR
-            </span>
-            <span
-              className={`hidden sm:inline-flex items-center font-black uppercase tracking-wider rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700 flex-shrink-0 ${cfg.tagPadding}`}
             >
               AI
             </span>
