@@ -153,7 +153,22 @@ STRICT OUTPUT RULES:
         );
 
         if (response.ok) break;
-        if (response.status !== 429 && response.status !== 404 && response.status !== 503) {
+        if (response.status === 403) {
+          const errClone = await response.clone().json().catch(() => null);
+          if (errClone?.error?.code === 'pro_model_required') {
+            continue;
+          }
+          break;
+        }
+        if (response.status === 429) {
+          const errClone = await response.clone().json().catch(() => null);
+          if (errClone?.error?.code === 'daily_quota_exceeded') {
+            toast.warning(errClone.error.message || "You've reached today's free AI practice limit. Your quota resets at midnight UTC.", 'Daily Limit Reached');
+            break;
+          }
+          continue;
+        }
+        if (response.status !== 404 && response.status !== 503) {
           break;
         }
       }

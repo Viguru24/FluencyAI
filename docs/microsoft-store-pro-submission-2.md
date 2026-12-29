@@ -1,0 +1,82 @@
+# FluencyAI Pro — Microsoft Store Billing & Submission 2 Rollout Guide
+
+**App Store ID:** `9MX6BTNZ0TH3`  
+**Package Identity:** `MicroMeadow.FluencyAI` / `CN=E79B034B-3211-490A-96BE-648E426FE339`  
+**Live PWA URL:** `https://api.cosmowhisper.com/tutor/`  
+**Privacy Policy:** `https://api.cosmowhisper.com/tutor/privacy.html`
+
+---
+
+## Submission 1 (Free) vs Submission 2 (Pro Subscriptions)
+
+Microsoft Partner Center requires the parent app (Submission 1) to be certified/published before subscription add-ons can go live.
+
+- **Submission 1 (Now — Ready):** Ship with default `VITE_ENABLE_STORE_BILLING` unset (`false`). The app is cleanly **Free**, with zero payment UI, zero Stripe card forms, and live server-side gateway quotas already active (`30 AI turns/day` Free tier).
+- **Submission 2 (After Submission 1 is published):** Create the add-ons below in Partner Center, add the Entra ID verification secrets on `ra`, rebuild with `VITE_ENABLE_STORE_BILLING=true`, bump the MSIX version (e.g. `1.0.0.0` → `1.1.0.0`), and submit.
+
+---
+
+## Exact Partner Center Add-on IDs & Pricing
+
+Create two **Subscription** add-ons under *FluencyAI → Add-ons → New add-on → Subscription* in Microsoft Partner Center:
+
+| Field | Monthly Add-on | Annual Add-on |
+|---|---|---|
+| **Product ID (must match code)** | `fluencyai_pro_monthly` | `fluencyai_pro_annual` |
+| **Type** | Subscription | Subscription |
+| **Billing Period** | 1 month | 1 year |
+| **Free Trial** | 7 days (recommended) | 7 days (recommended) |
+| **UK Base Price** | **£6.99 / month** | **£49.99 / year** (~40% savings) |
+| **US Base Price** | **$7.99 / month** | **$59.99 / year** (~37% savings) |
+| **Title** | FluencyAI Pro — Monthly | FluencyAI Pro — Annual |
+| **Description** | Unlimited* daily AI speaking turns, priority Gemini Flash models, and longer coaching replies. Auto-renews monthly unless canceled in Microsoft account settings. | Best value: unlimited* daily AI speaking turns, priority Gemini Flash models, and longer coaching replies. Auto-renews annually unless canceled in Microsoft account settings. |
+
+*(Partner Center auto-generates localized prices for all other markets; live prices are pulled automatically by `digitalGoodsService.getDetails()` inside the MSIX app.)*
+
+---
+
+## Free vs FluencyAI Pro Limits (Enforced Server-Side)
+
+Enforced on `fluencyai-gateway.service` (`127.0.0.1:31416`) reading authoritative tier from `cosmowhisper-api` `GET /api/auth/me` (`fluency_entitlements` table, isolated from CosmoWhisper's `users.subscription_tier`):
+
+| Limit | Guest (Offline) | Free (Signed-In) | FluencyAI Pro |
+|---|---|---|---|
+| Offline roleplays & phrasebook | Included | Included | Included |
+| AI turns / minute | — | 12 | 30 |
+| AI turns / day (UTC) | — | 30 | 1,000 (fair-use) |
+| AI tokens / day (UTC) | — | 30,000 | 1,000,000 (fair-use) |
+| Max tokens per reply | — | 512 | 1,024 |
+| Allowed models | — | `gemini-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.1-flash-lite` | All Free + `gemini-3.5-flash`, `gemini-flash-latest` |
+
+Global safety cap on gateway: `3,000` requests/day, `3,000,000` tokens/day.
+
+---
+
+## Server-Side Verification Secrets Required for Submission 2
+
+In `/var/www/cosmowhisper/backend/.env` (never commit to git!), add Microsoft Entra ID credentials linked to your Partner Center account (for Microsoft Store Collections API `b2bLicensePreview`):
+
+```env
+MS_STORE_TENANT_ID=<your-entra-tenant-id>
+MS_STORE_CLIENT_ID=<your-entra-app-client-id>
+MS_STORE_CLIENT_SECRET=<your-entra-app-client-secret>
+```
+
+Until those 3 env vars are set, `POST /api/auth/fluency/entitlement/sync` **fails closed with HTTP `503`** so no client can spoof a Pro upgrade.
+
+---
+
+## Submission 2 Checklist
+1. Verify Submission 1 (`FluencyAI` Free) is published in Partner Center.
+2. Create and publish the two subscription add-ons above (`fluencyai_pro_monthly`, `fluencyai_pro_annual`).
+3. Link an Entra ID app in Partner Center and set `MS_STORE_TENANT_ID`, `MS_STORE_CLIENT_ID`, `MS_STORE_CLIENT_SECRET` in `/var/www/cosmowhisper/backend/.env`, then `sudo pm2 restart cosmowhisper-api`.
+4. Build the PWA with Store billing enabled:
+   ```powershell
+   $env:VITE_ENABLE_STORE_BILLING="true"
+   npm run build
+   Remove-Item Env:VITE_ENABLE_STORE_BILLING
+   ```
+   and deploy `dist/` to `/opt/eng-tutor/v1/dist` (and `v2`, `dist`, `/opt/fluencyai/dist`).
+5. Package a new MSIX via PWABuilder with an **incremented version** (e.g. `1.1.0.0`).
+6. Update Partner Center listing: declare *"Offers in-app purchases"*, note subscription prices and renewal terms, provide a reviewer account, and test checkout + Restore Purchases inside a Store sandbox/flight build.
+7. Confirm `privacy.html` remains live at `https://api.cosmowhisper.com/tutor/privacy.html`.

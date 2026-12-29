@@ -42,6 +42,12 @@ import {
   formatCardNumberInput,
   formatExpiryInput,
 } from '../services/stripeService';
+import {
+  ENABLE_STORE_BILLING,
+  fetchQuotaStatus,
+  restoreStorePurchases,
+  type QuotaStatus,
+} from '../services/storeBillingService';
 import type {
   AuthSession,
   UserProgress,
@@ -129,6 +135,26 @@ export const UserProfileModal: React.FC<Props> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [quotaStatus, setQuotaStatus] = useState<QuotaStatus | null>(null);
+  const [isRestoringStore, setIsRestoringStore] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen || !session?.token) {
+      setQuotaStatus(null);
+      return;
+    }
+    fetchQuotaStatus().then((q) => setQuotaStatus(q)).catch(() => {});
+  }, [isOpen, session?.token]);
+
+  useEffect(() => {
+    const onEntUpdated = () => {
+      if (authService.isAuthenticated()) {
+        fetchQuotaStatus().then((q) => setQuotaStatus(q)).catch(() => {});
+      }
+    };
+    window.addEventListener('fluency_entitlement_updated', onEntUpdated);
+    return () => window.removeEventListener('fluency_entitlement_updated', onEntUpdated);
+  }, []);
 
   useEffect(() => {
     const unsub = authService.onAuthStateChange((newSession) => {
@@ -801,6 +827,70 @@ export const UserProfileModal: React.FC<Props> = ({
                   <div className="text-[9px] text-slate-400 font-medium">Fluency Target</div>
                 </div>
               </div>
+
+              {/* Server-Authoritative Plan & Daily AI Quota Status */}
+              {quotaStatus && (
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${quotaStatus.tier === 'pro' ? 'bg-gradient-to-tr from-brand-600 to-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                      <Crown className={`w-4 h-4 ${quotaStatus.tier === 'pro' ? 'text-amber-300' : ''}`} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <span>{quotaStatus.tier === 'pro' ? 'FluencyAI Pro' : 'Free Plan'}</span>
+                        {quotaStatus.tier === 'pro' && (
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-emerald-500 text-white">Active</span>
+                        )}
+                      </div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                        {quotaStatus.tier === 'pro'
+                          ? `${quotaStatus.used.requests} / ${quotaStatus.limits.requestsPerDay} fair-use AI turns today`
+                          : `${quotaStatus.used.requests} / ${quotaStatus.limits.requestsPerDay} free AI turns today`}
+                      </div>
+                    </div>
+                  </div>
+                  {ENABLE_STORE_BILLING && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {quotaStatus.tier !== 'pro' && onOpenPricing && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playChime('tap');
+                            onClose();
+                            onOpenPricing();
+                          }}
+                          className="px-2.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold transition active:scale-95"
+                        >
+                          Upgrade
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        disabled={isRestoringStore}
+                        onClick={async () => {
+                          playChime('tap');
+                          setIsRestoringStore(true);
+                          try {
+                            const res = await restoreStorePurchases();
+                            if (res.verified) {
+                              toast.success(res.message, 'Purchases Restored');
+                            } else {
+                              toast.info(res.message, 'Restore Purchases');
+                            }
+                            const q = await fetchQuotaStatus();
+                            setQuotaStatus(q);
+                          } finally {
+                            setIsRestoringStore(false);
+                          }
+                        }}
+                        className="px-2.5 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition disabled:opacity-50"
+                      >
+                        {isRestoringStore ? 'Checking…' : 'Restore'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Membership Plan & Stripe Wallet Quick Access Card */}
               {ENABLE_IN_APP_BILLING && (

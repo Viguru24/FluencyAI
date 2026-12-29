@@ -14,7 +14,7 @@ const PersonaSelectorModal = lazy(() => import('./components/PersonaSelectorModa
 const SRSFlashcardModal = lazy(() => import('./components/SRSFlashcardModal').then((m) => ({ default: m.SRSFlashcardModal })));
 const CustomScenarioModal = lazy(() => import('./components/CustomScenarioModal').then((m) => ({ default: m.CustomScenarioModal })));
 const RapidWarmupModal = lazy(() => import('./components/RapidWarmupModal').then((m) => ({ default: m.RapidWarmupModal })));
-const PricingModal = lazy(() => import('./components/PricingModal').then((m) => ({ default: m.PricingModal })));
+const StoreUpgradeModal = lazy(() => import('./components/StoreUpgradeModal').then((m) => ({ default: m.StoreUpgradeModal })));
 const TierRoadmapModal = lazy(() => import('./components/TierRoadmapModal').then((m) => ({ default: m.TierRoadmapModal })));
 const TierUpCelebrationModal = lazy(() => import('./components/TierUpCelebrationModal').then((m) => ({ default: m.TierUpCelebrationModal })));
 const PWAInstallGuideModal = lazy(() => import('./components/PWAInstallGuideModal').then((m) => ({ default: m.PWAInstallGuideModal })));
@@ -36,7 +36,7 @@ import {
   flushKeyVaultBeforeUpdate,
 } from './services/persistentKeyVault';
 import { getLLMConfig } from './services/llmConfig';
-import { ENABLE_IN_APP_BILLING } from './services/stripeService';
+import { ENABLE_STORE_BILLING } from './services/storeBillingService';
 import { RefreshCw, Sparkles, BookmarkCheck, RotateCcw, X, EyeOff, Eye, ArrowRight } from 'lucide-react';
 import { ToastContainer } from './components/ToastContainer';
 import { toast } from './services/toast';
@@ -379,7 +379,7 @@ export function App() {
           setIsRoadmapOpen(true);
           navigationHistory.pushView('roadmap');
         }}
-        onOpenPricing={ENABLE_IN_APP_BILLING ? () => {
+        onOpenPricing={ENABLE_STORE_BILLING ? () => {
           setIsPricingOpen(true);
           navigationHistory.pushView('pricing');
         } : undefined}
@@ -685,13 +685,13 @@ export function App() {
           }}
         />
 
-        {/* Stripe Pricing & Sales Page Modal */}
-        {ENABLE_IN_APP_BILLING && isPricingOpen && (
-          <PricingModal
+        {/* Microsoft Store Digital Goods Upgrade Modal (Submission 2 gated via VITE_ENABLE_STORE_BILLING=true) */}
+        {ENABLE_STORE_BILLING && isPricingOpen && (
+          <StoreUpgradeModal
             isOpen={isPricingOpen}
             onClose={closeAllToHome}
-            onSuccess={(planTier) => {
-              toast.success(`Welcome to FluencyAI ${planTier.toUpperCase()}!`, 'Plan Activated');
+            onSuccess={() => {
+              toast.success('Welcome to FluencyAI Pro!', 'Plan Activated');
             }}
           />
         )}
@@ -718,7 +718,7 @@ export function App() {
                 setIsRapidWarmupOpen(true);
                 navigationHistory.pushView('warmup');
               }}
-              onOpenPricing={ENABLE_IN_APP_BILLING ? () => {
+              onOpenPricing={ENABLE_STORE_BILLING ? () => {
                 setIsInvestorOpen(false);
                 setIsPricingOpen(true);
                 navigationHistory.pushView('pricing');

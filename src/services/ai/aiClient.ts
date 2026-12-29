@@ -206,7 +206,23 @@ export async function requestStructuredJSON<T = any>(params: {
       );
 
       if (response.ok) break;
-      if (response.status !== 429 && response.status !== 404 && response.status !== 503) {
+      if (response.status === 403) {
+        // Retry allowed model if a Free user requested a Pro-only model
+        const errClone = await response.clone().json().catch(() => null);
+        if (errClone?.error?.code === 'pro_model_required') {
+          continue;
+        }
+        break;
+      }
+      if (response.status === 429) {
+        const errClone = await response.clone().json().catch(() => null);
+        if (errClone?.error?.code === 'daily_quota_exceeded') {
+          toast.warning(errClone.error.message || "You've reached today's AI practice limit.", 'Daily Limit Reached');
+          break;
+        }
+        continue;
+      }
+      if (response.status !== 404 && response.status !== 503) {
         break;
       }
     }
