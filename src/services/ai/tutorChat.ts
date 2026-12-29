@@ -7,6 +7,7 @@ import {
   cleanAiReply,
   fetchFreeLLMWithFallback,
   filterTextForTTS,
+  getAuthBearerToken,
   type AudioAttachment,
   type ChatMessage,
 } from './aiClient';
@@ -26,7 +27,7 @@ export async function generateJamesReply(
   }
 ): Promise<string> {
   const config = getLLMConfig();
-  const apiKey = config.apiKey;
+  const apiKey = config.apiKey || getAuthBearerToken();
   const userTurnCount = conversationHistory.filter((m) => m.speaker === 'user').length;
   const pName = persona?.name || 'James';
   const pRole = persona?.role || 'Team Lead, London';

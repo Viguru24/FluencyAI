@@ -78,7 +78,7 @@ export function getLLMConfig(): LLMConfig {
   const legacyKey = typeof window !== 'undefined' ? localStorage.getItem('gemini_api_key') || '' : '';
   const vaultKey = vaultSync.apiKey || '';
 
-  const envKey = ''; // build-time shared keys intentionally not supported
+  const envKey: string = ''; // build-time shared keys intentionally not supported
 
   // Prioritize any explicitly saved user key (especially direct Google Gemini AIza keys)
   let candidateKey = '';

@@ -4,7 +4,7 @@
 
 import { getLLMConfig } from '../llmConfig';
 import { readFromPersistentVaultSync } from '../persistentKeyVault';
-import { fetchFreeLLMWithFallback, filterTextForTTS } from './aiClient';
+import { fetchFreeLLMWithFallback, filterTextForTTS, getAuthBearerToken } from './aiClient';
 import { diagnosticLogger } from '../diagnosticLogger';
 
 export interface TranscribeAudioParams {
@@ -154,7 +154,7 @@ export async function transcribeAudioWithAI(params: TranscribeAudioParams): Prom
 
   const config = getLLMConfig();
   const vault = readFromPersistentVaultSync();
-  const apiKey = (config.apiKey || vault.apiKey || '').trim();
+  const apiKey = (config.apiKey || vault.apiKey || getAuthBearerToken()).trim();
 
   const transcriptionPrompt =
     'You are an accurate speech-to-text engine for English language learners. Transcribe the exact spoken English words in this audio recording verbatim. Output ONLY the raw transcript text. Do not include markdown, explanations, speaker labels, or quotes. If the audio is silent or contains no spoken words, reply with EMPTY.';

@@ -9,7 +9,7 @@ import type {
 } from '../../types';
 import type { SpokenSegmentAnalysis } from '../speechRecognition';
 import { getLLMConfig } from '../llmConfig';
-import { requestStructuredJSON, type AudioAttachment } from './aiClient';
+import { getAuthBearerToken, requestStructuredJSON, type AudioAttachment } from './aiClient';
 
 export interface DynamicScorecardUpgrade extends PhrasingUpgrade {
   whatYouSaid: string;
@@ -80,7 +80,8 @@ export async function polishWrittenFollowUp(
   };
 
   const config = getLLMConfig();
-  if (!config.apiKey || !cleanDraft) {
+  const apiKey = config.apiKey || getAuthBearerToken();
+  if (!apiKey || !cleanDraft) {
     return buildDeterministicFallback();
   }
 
@@ -159,7 +160,8 @@ export async function translateHowDoISay(
   ];
 
   const config = getLLMConfig();
-  if (!config.apiKey || !clean) {
+  const apiKey = config.apiKey || getAuthBearerToken();
+  if (!apiKey || !clean) {
     return fallbackList();
   }
 
@@ -234,7 +236,8 @@ export async function generateGeminiScorecard(params: {
     lowConfidenceWords = [],
   } = params;
 
-  if (!config.apiKey || userTurns.length === 0) {
+  const apiKey = config.apiKey || getAuthBearerToken();
+  if (!apiKey || userTurns.length === 0) {
     return null;
   }
 

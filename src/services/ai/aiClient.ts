@@ -137,6 +137,10 @@ export const cleanTextForTTS = filterTextForTTS;
 /**
  * Shared JSON completion helper for both FreeLLMAPI and Direct Gemini.
  */
+export function getAuthBearerToken(): string {
+  return (typeof window !== 'undefined' ? localStorage.getItem('fluency_auth_token') : null) || '';
+}
+
 export async function requestStructuredJSON<T = any>(params: {
   systemInstruction: string;
   prompt: string;
@@ -147,8 +151,7 @@ export async function requestStructuredJSON<T = any>(params: {
   toastOnErrorTitle?: string;
 }): Promise<T | null> {
   const config = getLLMConfig();
-  const authToken = typeof window !== 'undefined' ? localStorage.getItem('fluency_auth_token') : null;
-  const apiKey = config.apiKey || authToken || '';
+  const apiKey = config.apiKey || getAuthBearerToken();
   if (!apiKey && config.provider !== 'freellmapi') return null;
 
   const {

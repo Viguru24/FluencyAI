@@ -10,13 +10,13 @@ import type {
   ScaffoldingTargetPhrase,
 } from '../../types';
 import { getLLMConfig } from '../llmConfig';
-import { requestStructuredJSON } from './aiClient';
+import { getAuthBearerToken, requestStructuredJSON } from './aiClient';
 
 export async function evaluatePlacementAssessment(
   userTurns: string[]
 ): Promise<PlacementAssessmentResult> {
   const config = getLLMConfig();
-  const apiKey = config.apiKey;
+  const apiKey = config.apiKey || getAuthBearerToken();
 
   const turn1 = userTurns[0] || '';
   const turn2 = userTurns[1] || '';
@@ -174,7 +174,7 @@ export async function generateCustomScenario(
   documentContext?: string
 ): Promise<{ scenario: RoleplayScenario; plan: LessonPlan }> {
   const config = getLLMConfig();
-  const apiKey = config.apiKey;
+  const apiKey = config.apiKey || getAuthBearerToken();
   const safeTopic = topicPrompt.trim() || 'Ordering afternoon tea in Covent Garden';
   const scenarioId = `custom-${Date.now()}`;
 
